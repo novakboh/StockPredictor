@@ -1,5 +1,6 @@
 import os
 import pandas
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -11,6 +12,13 @@ app = FastAPI(
     title="AI Stock Predictor API",
     description="API для прогнозування вартості акцій за допомогою AI-моделей",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 data_manager = DataManager()
 predictors = {

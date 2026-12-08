@@ -105,7 +105,8 @@ while True:
                 "Actual price": None,
                 "Error": None
             })
-        prediction_file = "stock_predictions.csv"
+        os.makedirs("results", exist_ok=True)
+        prediction_file = "results/stock_predictions.csv"
         new_data = pandas.DataFrame(prediction_data)
         if os.path.exists(prediction_file):
             old_data = pandas.read_csv(prediction_file)
@@ -156,17 +157,15 @@ while True:
                 print(f"RMSE: {rmse:.4f}")
                 print(f"MAPE: {mape:.2f}%")
                 print(f"Час виконання: {execution_time:.4f} с")
+        os.makedirs("results", exist_ok=True)
         results_data = pandas.DataFrame(results)
-        results_data.to_csv(
-            "backtest_results.csv",
-            index=False
-        )
+        results_data.to_csv("results/backtest_results.csv", index=False)
         if not results_data.empty:
             comparison = results_data.groupby("Model")[
                 ["MAE", "RMSE", "MAPE", "Execution time (seconds)"]
             ].mean().reset_index()
             comparison.to_csv(
-                "model_comparison.csv",
+                "results/model_comparison.csv",
                 index=False
             )
             print("\nПорівняння моделей:")
